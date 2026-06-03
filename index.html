@@ -58,11 +58,11 @@
         : 'border-green-400 bg-green-50/30 shadow-[0_0_15px_rgba(74,222,128,0.15)]';
       
       const warningStyles = 'border-orange-300 bg-orange-50/40';
-      const isAbsolute = position.startsWith('overlay') || position.startsWith('avatar');
+      const isAbsolute = position !== 'inline';
       const showBalloon = description && !isDismissed;
 
       return (
-        <div className={`relative ${baseStyles} ${isAbsolute ? '' : (showBalloon ? 'mb-3' : '')}`}>
+        <div className={`relative ${baseStyles} ${!isAbsolute ? (showBalloon ? 'mb-2' : '') : ''}`}>
           <div className={`
             ${baseStyles} 
             transition-all duration-700 ease-in-out
@@ -73,43 +73,43 @@
           
           {showBalloon && (
             <div className={`
-              ${isAbsolute ? 'absolute z-40 shadow-xl backdrop-blur-md' : 'relative mt-3 shadow-md hover:shadow-lg'}
-              ${position === 'overlay-top-left' ? 'top-2 left-2 sm:top-4 sm:left-4 w-[calc(100%-50px)] sm:w-auto sm:max-w-xs' : ''}
-              ${position === 'avatar-tooltip' ? 'top-[105%] left-0 sm:top-4 sm:left-full sm:ml-4 w-[280px] sm:w-[320px]' : ''}
-              ${!isAbsolute ? 'w-full max-w-2xl' : ''}
-              p-3 sm:p-4 rounded-xl text-left border transition-all duration-500
-              ${isFixed ? 'bg-gradient-to-br from-green-50 to-emerald-50/90 border-green-200 text-green-900' : 'bg-gradient-to-br from-[#FFF9F2] to-orange-50/90 border-orange-200 text-orange-900'}
+              ${isAbsolute ? 'absolute z-50 shadow-2xl backdrop-blur-md' : 'relative mt-2 shadow-md hover:shadow-lg'}
+              ${position === 'overlay-top-left' ? 'top-2 left-2 w-[220px] sm:w-[260px]' : ''}
+              ${position === 'avatar-tooltip' ? 'top-0 left-[105%] sm:left-[110%] ml-2 w-[190px] sm:w-[240px]' : ''}
+              ${!isAbsolute ? 'w-full max-w-xl' : ''}
+              p-2.5 rounded-xl text-left border transition-all duration-500
+              ${isFixed ? 'bg-gradient-to-br from-green-50 to-emerald-50/95 border-green-200 text-green-900' : 'bg-gradient-to-br from-[#FFF9F2] to-orange-50/95 border-orange-200 text-orange-900'}
             `}>
               
               <button 
                 onClick={(e) => { e.preventDefault(); e.stopPropagation(); setIsDismissed(true); }}
-                className={`absolute top-2 right-2 p-1.5 rounded-full hover:bg-black/5 transition-colors z-50 ${isFixed ? 'text-green-700/50 hover:text-green-800' : 'text-orange-700/50 hover:text-orange-800'}`}
+                className={`absolute top-1 right-1 p-1 rounded-full hover:bg-black/5 transition-colors z-50 ${isFixed ? 'text-green-700/50 hover:text-green-800' : 'text-orange-700/50 hover:text-orange-800'}`}
                 title="Fechar dica"
               >
-                <XIcon size={14} />
+                <XIcon size={12} />
               </button>
 
               {!isAbsolute && (
-                <div className={`absolute -top-2 left-6 w-4 h-4 rotate-45 border-l border-t
+                <div className={`absolute -top-1.5 left-6 w-3 h-3 rotate-45 border-l border-t
                   ${isFixed ? 'bg-green-50 border-green-200' : 'bg-[#FFF9F2] border-orange-200'}
                 `}></div>
               )}
 
               {position === 'avatar-tooltip' && (
-                <div className={`absolute -top-2 left-10 sm:top-6 sm:-left-2 w-4 h-4 rotate-45 border-l border-t sm:border-t-0 sm:border-b
+                <div className={`absolute top-6 -left-1.5 w-3 h-3 rotate-45 border-l border-b
                   ${isFixed ? 'bg-green-50 border-green-200' : 'bg-[#FFF9F2] border-orange-200'}
                 `}></div>
               )}
 
-              <div className="relative z-10 flex items-start gap-2.5 pr-6">
+              <div className="relative z-10 flex items-start gap-1.5 pr-4">
                 <div className="mt-0.5 shrink-0">
-                  {isFixed ? <CheckCircle2 size={18} className="text-green-600" /> : <Info size={18} className="text-orange-500" />}
+                  {isFixed ? <CheckCircle2 size={14} className="text-green-600" /> : <Info size={14} className="text-orange-500" />}
                 </div>
                 <div>
-                  <strong className={`block mb-1 text-[11px] sm:text-[12px] uppercase tracking-wider font-bold ${isFixed ? 'text-green-700' : 'text-orange-700'}`}>
+                  <strong className={`block mb-0.5 text-[10px] uppercase tracking-wider font-extrabold ${isFixed ? 'text-green-700' : 'text-orange-700'}`}>
                     {label}
                   </strong>
-                  <span className="text-[14px] sm:text-[14.5px] leading-relaxed opacity-90 block">
+                  <span className="text-[11.5px] leading-tight opacity-90 block">
                     {description}
                   </span>
                 </div>
