@@ -58,11 +58,11 @@
         : 'border-green-400 bg-green-50/30 shadow-[0_0_15px_rgba(74,222,128,0.15)]';
       
       const warningStyles = 'border-orange-300 bg-orange-50/40';
-      const isOverlay = position.startsWith('overlay');
+      const isAbsolute = position.startsWith('overlay') || position.startsWith('avatar');
       const showBalloon = description && !isDismissed;
 
       return (
-        <div className={`relative ${baseStyles} ${isOverlay ? '' : (showBalloon ? 'mb-3' : '')}`}>
+        <div className={`relative ${baseStyles} ${isAbsolute ? '' : (showBalloon ? 'mb-3' : '')}`}>
           <div className={`
             ${baseStyles} 
             transition-all duration-700 ease-in-out
@@ -73,9 +73,10 @@
           
           {showBalloon && (
             <div className={`
-              ${isOverlay ? 'absolute z-40 shadow-xl backdrop-blur-md' : 'relative mt-3 shadow-md hover:shadow-lg'}
+              ${isAbsolute ? 'absolute z-40 shadow-xl backdrop-blur-md' : 'relative mt-3 shadow-md hover:shadow-lg'}
               ${position === 'overlay-top-left' ? 'top-2 left-2 sm:top-4 sm:left-4 w-[calc(100%-50px)] sm:w-auto sm:max-w-xs' : ''}
-              ${!isOverlay ? 'w-full max-w-2xl' : ''}
+              ${position === 'avatar-tooltip' ? 'top-[105%] left-0 sm:top-4 sm:left-full sm:ml-4 w-[280px] sm:w-[320px]' : ''}
+              ${!isAbsolute ? 'w-full max-w-2xl' : ''}
               p-3 sm:p-4 rounded-xl text-left border transition-all duration-500
               ${isFixed ? 'bg-gradient-to-br from-green-50 to-emerald-50/90 border-green-200 text-green-900' : 'bg-gradient-to-br from-[#FFF9F2] to-orange-50/90 border-orange-200 text-orange-900'}
             `}>
@@ -88,8 +89,14 @@
                 <XIcon size={14} />
               </button>
 
-              {!isOverlay && (
+              {!isAbsolute && (
                 <div className={`absolute -top-2 left-6 w-4 h-4 rotate-45 border-l border-t
+                  ${isFixed ? 'bg-green-50 border-green-200' : 'bg-[#FFF9F2] border-orange-200'}
+                `}></div>
+              )}
+
+              {position === 'avatar-tooltip' && (
+                <div className={`absolute -top-2 left-10 sm:top-6 sm:-left-2 w-4 h-4 rotate-45 border-l border-t sm:border-t-0 sm:border-b
                   ${isFixed ? 'bg-green-50 border-green-200' : 'bg-[#FFF9F2] border-orange-200'}
                 `}></div>
               )}
@@ -345,6 +352,7 @@
                       condition={true} 
                       isFixed={isOptimized} 
                       hideFixedBorder={true}
+                      position="avatar-tooltip"
                       label={isOptimized ? "Foto Atualizada" : "Sugestão de Foto"}
                       description={isOptimized ? "A nova foto tem uma ótima iluminação e transmite ainda mais simpatia e profissionalismo!" : "A foto atual é bem legal, mas que tal testar esta nova versão com fundo claro? Ela ajuda a destacar ainda mais sua presença corporativa."}
                     >
